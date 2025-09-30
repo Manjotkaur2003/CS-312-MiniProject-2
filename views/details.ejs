@@ -1,0 +1,29 @@
+
+<% const t = drink.strDrink; %>
+<% title = t; %>
+<%- include('partials/hero', { heading: t, sub: drink.strAlcoholic + ' • ' + drink.strCategory + (drink.strGlass ? ' • ' + drink.strGlass : '') }) %>
+
+<div class="row g-4">
+  <div class="col-md-5">
+    <img src="<%= drink.strDrinkThumb %>" class="img-fluid rounded shadow-sm" alt="<%= drink.strDrink %>">
+  </div>
+  <div class="col-md-7">
+    <h4>Ingredients</h4>
+    <ul class="list-group mb-3">
+      <% ingredients.forEach(it => { %>
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <span><%= it.ingredient %></span>
+          <span class="badge bg-secondary"><%= it.measure %></span>
+        </li>
+      <% }) %>
+    </ul>
+    <h4>Instructions</h4>
+    <p><%= drink.strInstructions %></p>
+
+    <% if (advice) { %>
+      <div class="alert alert-info mt-4"><strong>Tip of the moment:</strong> <em><%= advice %></em></div>
+    <% } %>
+
+    <a href="javascript:history.back()" class="btn btn-outline-secondary mt-3">← Back</a>
+  </div>
+</div>

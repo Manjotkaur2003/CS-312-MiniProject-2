@@ -1,0 +1,28 @@
+
+<% const t = 'Search Results'; %>
+<% title = t; %>
+<%- include('partials/hero', { heading: t, sub: queryDesc }) %>
+
+<% if (error) { %>
+  <div class="alert alert-danger"><%= error %></div>
+<% } %>
+
+<% if (drinks && drinks.length) { %>
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+    <% drinks.forEach(d => { %>
+      <div class="col">
+        <div class="card h-100 shadow-sm">
+          <img src="<%= d.strDrinkThumb %>" class="card-img-top" alt="<%= d.strDrink %>">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title"><%= d.strDrink %></h5>
+            <div class="mt-auto">
+              <a class="btn btn-primary w-100" href="/drink/<%= d.idDrink %>">View Recipe</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+<% } else { %>
+  <p class="lead">No results. Try different filters.</p>
+<% } %>

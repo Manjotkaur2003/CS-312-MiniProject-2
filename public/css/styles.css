@@ -1,0 +1,4 @@
+
+body { background: #f8f9fa; }
+.thumb-lg { width: 140px; height: 140px; object-fit: cover; }
+.card-img-top { aspect-ratio: 16/9; object-fit: cover; }
